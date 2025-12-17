@@ -1,38 +1,165 @@
-.App {
+/* App Container */
+.app {
+  max-width: 600px;
+  margin: 40px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+  background: #6c25578b; 
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.263);
+}
+
+/* App Title */
+.app h1 {
   text-align: center;
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 2rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Todo Form */
+.todo-form {
+  margin-bottom: 30px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.todo-form input,
+.todo-form textarea {
+  display: block;
+  width: 95%;
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #ccccccb6;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.todo-form input:focus,
+.todo-form textarea:focus {
+  border-color: #ff63bb;
+  box-shadow: 0 0 6px rgba(255, 99, 255, 0.3);
+  outline: none;
+}
+
+.todo-form button {
+  padding: 10px 20px;
+  background-color: #ff63bb90;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.todo-form button:hover {
+  background-color: #ad4fcf;
+  box-shadow: 0 4px 10px rgba(203, 99, 255, 0.212);
+}
+
+/* Todo List */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 12px;
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.2s;
 }
 
-.App-link {
-  color: #61dafb;
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+
+/* Completed Todos */
+li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+  border-right: 10px solid #81dd8d;
+  background-color: #fffffff0;
+}
+
+li.completed .due-date {
+  color: #daeadd;
+}
+
+/* Overdue Todos */
+li.overdue {
+  border-right: 10px solid #ff4d4f;
+  background-color: #f8f5f5;
+}
+
+li.overdue .due-date {
+  color: #dbd0cf;
+  font-weight: bold;
+}
+
+/* Editing State */
+li.editing {
+  background-color: #f9f9f9;
+  border: 1px dashed #6c63ff;
+}
+
+/* Todo Buttons */
+li .todo-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+li button {
+  background-color: transparent;
+  border: 1px solid #d70bc6;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  font-size: 90%;
+}
+
+li button:hover {
+  border-color: #6c63ff;
+  color: #6c63ff;
+  background-color: rgba(108, 99, 255, 0.1);
+}
+
+/* Description Text */
+li .description {
+  display: block;
+  font-size: 100%;
+  color: #0f0101;
+  margin-top: 4px;
+}
+
+/* Due Date */
+li .due-date {
+  font-size: 0.8rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .app {
+    padding: 15px;
   }
-  to {
-    transform: rotate(360deg);
+
+  li {
+    padding: 12px;
+  }
+
+  .todo-form button {
+    width: 100%;
   }
 }
+
